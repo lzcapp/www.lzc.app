@@ -403,12 +403,6 @@ main {
     line-height: 1.9;
 }
 
-.hero-love {
-    display: inline-block;
-    margin-left: 6px;
-    color: var(--accent);
-}
-
 /* fingerprint block */
 .fingerprint {
     display: flex;
@@ -548,11 +542,6 @@ main {
     color: var(--text-3);
 }
 
-/* My Friends heading — clear separation from the My Love block above */
-.friend-list + .col-title {
-    margin-top: 28px;
-}
-
 .col-title i {
     color: var(--accent);
 }
@@ -640,11 +629,6 @@ main {
 /* ====================================
    10. FRIENDS
 ==================================== */
-.friend-list {
-    display: flex;
-    flex-direction: column;
-}
-
 .friends-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -682,12 +666,6 @@ main {
 
 .friend-item:hover .friend-link {
     color: var(--accent-2);
-}
-
-/* love-item keeps a subtle emphasis without breaking the list rhythm */
-.love-item .friend-name {
-    font-size: 1.15rem;
-    font-weight: 700;
 }
 
 /* ====================================

@@ -75,7 +75,6 @@
             'dl.note': 'All digitally signed with my self-signed X.509 certificate.<br>SHA256 Fingerprint: 90A5C1D81627FD687A17A4C881882DC317292932A1B1FA0FC14EBD5D3C5ED51D.',
 
             'friends.title': 'Friends',
-            'friends.love': 'My Love',
             'friends.friends': 'My Friends',
 
             'sites.title': 'Sites & Services',
@@ -160,7 +159,6 @@
             'dl.note': '全部文件均使用我的自签名 X.509 证书进行数字签名。<br>SHA256 指纹：90A5C1D81627FD687A17A4C881882DC317292932A1B1FA0FC14EBD5D3C5ED51D。',
 
             'friends.title': '友链',
-            'friends.love': '我的爱人',
             'friends.friends': '我的朋友们',
 
             'sites.title': '站点与服务',
