@@ -1,15 +1,35 @@
-/* 字体 —— 自托管、按站点实际用字子集化
+/* 字体 —— 自托管
    ------------------------------------------------------------------
-   以前这四个字族是外链 fonts.googlefonts.cn：188 KB 的 CSS（渲染阻塞）+ 20 多个
-   unicode-range 分片，合计约 1 MB，且字体二进制在另一个域名上，每次都要重建连接。
-
-   现在改为本地 assets/fonts/*.woff2，四个**可变字重**文件合计约 335 KB，
-   一个文件覆盖全部字重（含原来缺失的 600/700 —— 之前只引了 300/400/500，
-   标题靠浏览器的伪粗体，字形被撑变形）。
+   Geist / Cal Sans / Geist Mono 的拉丁子集来自 Google Fonts，本地托管，
+   避免外链字体在首屏造成阻塞；中文继续用已有的 Noto Sans SC 子集兜底。
 
    文案改动后重跑：  python3 tools/subset-fonts.py
-   上线前自检：      python3 tools/subset-fonts.py --check
+   样式改动后重跑：  python3 tools/build-css.py
    ------------------------------------------------------------------ */
+
+@font-face {
+    font-family: 'Geist';
+    src: url('../fonts/geist-latin-var.woff2') format('woff2');
+    font-weight: 300 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist Mono';
+    src: url('../fonts/geist-mono-latin-var.woff2') format('woff2');
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cal Sans';
+    src: url('../fonts/cal-sans-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
 @font-face {
     font-family: 'Noto Sans SC';
@@ -41,16 +61,4 @@
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
-}
-
-html {
-    font-family: 'Noto Sans Display', 'Noto Sans SC', sans-serif !important;
-}
-
-a:not(.nav-link):not(.logo):not(.skip-link) {
-    font-family: 'Noto Sans Mono', 'Noto Sans Display', 'Noto Sans SC', monospace !important;
-}
-
-#key {
-    font-family: 'Noto Sans Mono', 'Noto Sans Display', 'Noto Sans SC', monospace !important;
 }

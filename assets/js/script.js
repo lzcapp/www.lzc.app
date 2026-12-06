@@ -7,17 +7,21 @@ const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-mo
 ==================================== */
 const sections = Array.from(document.querySelectorAll('.section[data-page]'));
 const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
 const SECTION_ORDER = ['about', 'resume', 'friends', 'sites'];
 
 const linkForPage = (name) => navLinks.find((l) => l.getAttribute('href') === '#' + name);
 
+function highlight(name) {
+    const href = '#' + name;
+    navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === href));
+    tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === href));
+}
+
 const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const name = entry.target.dataset.page;
-        navLinks.forEach((l) => {
-            l.classList.toggle('active', l.getAttribute('href') === '#' + name);
-        });
+        highlight(entry.target.dataset.page);
     });
 }, { rootMargin: '-30% 0px -55% 0px' });
 
@@ -26,8 +30,7 @@ sections.forEach((s) => spyObserver.observe(s));
 // at the very bottom, force-highlight the last section
 window.addEventListener('scroll', () => {
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
-        const last = '#' + SECTION_ORDER[SECTION_ORDER.length - 1];
-        navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === last));
+        highlight(SECTION_ORDER[SECTION_ORDER.length - 1]);
     }
 }, { passive: true });
 
@@ -119,7 +122,7 @@ const THEME_KEY = 'lzc-theme';
 const themeRoot = document.documentElement;
 const themeBtn = document.querySelector('[data-theme-toggle]');
 
-const THEME_COLORS = { light: '#f6f5f1', dark: '#0b0b0c' };
+const THEME_COLORS = { light: '#fbfbfc', dark: '#08090a' };
 
 const currentTheme = () => themeRoot.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 

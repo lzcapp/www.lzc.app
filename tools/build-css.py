@@ -49,6 +49,8 @@ SOURCES = [
 # 首屏就要用的字体：正文 + 两个字重的图标字体。
 # 衬线标题 / 等宽 / 展示体由 CSS 自行发现即可，不抢关键路径。
 PRELOAD_FONTS = [
+    ROOT / "assets" / "fonts" / "geist-latin-var.woff2",
+    ROOT / "assets" / "fonts" / "cal-sans-latin.woff2",
     ROOT / "assets" / "fonts" / "noto-sans-sc-var.woff2",
     ROOT / "assets" / "fontawesome" / "webfonts" / "fa-solid-subset.woff2",
     ROOT / "assets" / "fontawesome" / "webfonts" / "fa-light-subset.woff2",
@@ -87,11 +89,45 @@ def rewrite_urls(css: str, src: pathlib.Path) -> str:
     return URL_RE.sub(repl, css)
 
 
+def strip_comments(css: str) -> str:
+    """去掉注释，但跳过引号里的 /* */（注释里的撇号也不能吃掉后面的规则）。"""
+    out: list[str] = []
+    i, n = 0, len(css)
+    quote = ""
+    while i < n:
+        ch = css[i]
+        if quote:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(css[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+            i += 1
+            continue
+        if ch in "'\"":
+            quote = ch
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "/" and i + 1 < n and css[i + 1] == "*":
+            end = css.find("*/", i + 2)
+            if css[i + 2:i + 3] == "!":  # 保留 /*! 版权行 */
+                out.append(css[i:end + 2])
+            i = (end + 2) if end != -1 else n
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
 def minify(css: str) -> str:
     """保守压缩：只做不会改变语义的动作。
 
-    引号里的内容先抽出来占位，避免空格被压掉（content: " " 这种会变形）；
-    ':' 只压后面的空格，前面的空格是后代选择器（.a :hover），不能碰。
+    先按引号状态安全地去掉注释，再把剩下的字符串抽出来占位，避免空格被压掉
+    （content: " " 这种会变形）；':' 只压后面的空格，前面的空格是后代选择器
+    （.a :hover），不能碰。
     """
     stash: list[str] = []
 
@@ -99,8 +135,8 @@ def minify(css: str) -> str:
         stash.append(match.group(0))
         return f"\x00{len(stash) - 1}\x00"
 
+    css = strip_comments(css)
     css = STRING_RE.sub(keep, css)
-    css = re.sub(r"/\*(?!!).*?\*/", "", css, flags=re.S)  # 去注释，保留 /*! 版权行
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};>])\s*", r"\1", css)
     css = re.sub(r"\s*,\s*", ",", css)

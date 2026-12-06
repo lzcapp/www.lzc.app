@@ -30,6 +30,17 @@
             'nav.friends': 'Friends',
             'nav.sites': 'Sites',
 
+            'side.getStarted': 'Get started',
+            'side.introduction': 'Introduction',
+            'side.explore': 'Explore',
+            'side.sites': 'Sites & Services',
+            'side.resources': 'Resources',
+            'side.foot': 'Engineer · Android · Photography',
+            'rail.onThisPage': 'On this page',
+            'rail.whatIDo': "What I'm doing",
+            'rail.status': 'Status',
+            'rail.statusText': 'All systems operational. Available for interesting projects.',
+
             'hero.meta': 'Guangdong, CN',
             'hero.intro': 'Computer Science, Web, Programming... Domain enthusiast',
 
@@ -90,7 +101,7 @@
             'sites.more': 'And more',
 
             'theme.toggle': 'Toggle theme (currently {cur}, click for {next})',
-            'theme.title': 'Toggle theme: auto / light / dark',
+            'theme.title': 'Toggle theme: light / dark',
             'theme.light': 'light',
             'theme.dark': 'dark',
 
@@ -113,6 +124,17 @@
             'nav.resume': '简历',
             'nav.friends': '友链',
             'nav.sites': '站点',
+
+            'side.getStarted': '开始',
+            'side.introduction': '简介',
+            'side.explore': '浏览',
+            'side.sites': '站点与服务',
+            'side.resources': '资源',
+            'side.foot': '工程师 · Android · 摄影',
+            'rail.onThisPage': '本页目录',
+            'rail.whatIDo': '我在做的事',
+            'rail.status': '状态',
+            'rail.statusText': '一切正常，欢迎有趣的合作。',
 
             'hero.meta': '广东，中国',
             'hero.intro': '计算机科学、Web、编程…… 域名爱好者',
@@ -174,7 +196,7 @@
             'sites.more': '更多',
 
             'theme.toggle': '切换主题（当前{cur}，点击转{next}）',
-            'theme.title': '切换主题：自动 / 亮色 / 暗色',
+            'theme.title': '切换主题：亮色 / 暗色',
             'theme.light': '亮色',
             'theme.dark': '暗色',
 

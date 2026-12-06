@@ -11,17 +11,17 @@
     <meta name="author" content="Laurence L.">
     <meta name="robots" content="index, follow">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
     <link rel="canonical" href="https://www.lzc.app/">
 
     <!-- Favicon / Icons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/apple-touch-icon.png">
-    <link rel="icon" sizes="32x32" type="image/png" href="/assets/images/icons/favicon-32x32.png">
-    <link rel="icon" sizes="16x16" type="image/png" href="/assets/images/icons/favicon-16x16.png">
-    <link rel="manifest" href="/assets/images/icons/site.webmanifest">
-    <link color="#5bbad5" rel="mask-icon" href="/assets/images/icons/safari-pinned-tab.svg">
-    <link rel="shortcut icon" href="/assets/images/icons/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/icons/apple-touch-icon.png">
+    <link rel="icon" sizes="32x32" type="image/png" href="./assets/images/icons/favicon-32x32.png">
+    <link rel="icon" sizes="16x16" type="image/png" href="./assets/images/icons/favicon-16x16.png">
+    <link rel="manifest" href="./assets/images/icons/site.webmanifest">
+    <link color="#5bbad5" rel="mask-icon" href="./assets/images/icons/safari-pinned-tab.svg">
+    <link rel="shortcut icon" href="./assets/images/icons/favicon.ico">
     <meta name="apple-mobile-web-app-title" content="LZC.app">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -112,6 +112,8 @@
          正文用字占首屏绝大部分文字；两个图标字体体积很小却在首屏就要用，
          一起预加载可以避免图标先空白、后补上的闪动。 -->
     <!-- preloads:start -->
+    <link rel="preload" href="./assets/fonts/geist-latin-var.woff2?v=f49f83ef" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/cal-sans-latin.woff2?v=cf5e9117" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/noto-sans-sc-var.woff2?v=7863f1ec" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fontawesome/webfonts/fa-solid-subset.woff2?v=23054f4c" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fontawesome/webfonts/fa-light-subset.woff2?v=d98b5de4" as="font" type="font/woff2" crossorigin>
@@ -123,32 +125,74 @@
          改了 assets/css 或 assets/fontawesome 里的源文件后要重跑：
              python3 tools/build-css.py
          上线前自检： python3 tools/build-css.py --check -->
-    <link rel="stylesheet" href="./assets/css/app.min.css?v=354d43e2">
+    <link rel="stylesheet" href="./assets/css/app.min.css?v=d076cdc4">
 </head>
 
 <body id="top">
+    <div class="bg-aura" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content"><span data-i18n="a11y.skip">Skip to content</span></a>
 
-    <!-- ==================== NAV (desktop: top bar) ==================== -->
+    <!-- ==================== NAV (glass pill, centred) ==================== -->
     <header class="site-nav" data-site-nav>
-        <a class="logo" href="#top" aria-label="LZC.app home" data-i18n-attr="aria-label:logo.home">LZC.app</a>
-        <nav class="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
-            <a class="nav-link active" href="#about" data-i18n="nav.about">About</a>
-            <a class="nav-link" href="#resume" data-i18n="nav.resume">Resume</a>
-            <a class="nav-link" href="#friends" data-i18n="nav.friends">Friends</a>
-            <a class="nav-link" href="#sites" data-i18n="nav.sites">Sites</a>
-        </nav>
-        <button class="theme-toggle" data-theme-toggle type="button" aria-label="切换主题（当前自动）" title="切换主题：自动 / 亮色 / 暗色">
-            <i class="fa-light fa-adjust fa-fw" aria-hidden="true"></i>
-        </button>
-        <button class="lang-toggle" data-lang-toggle type="button" aria-label="切换到中文" title="切换界面语言 / Switch language" lang="en">中</button>
+        <div class="nav-inner">
+            <a class="logo" href="#top" aria-label="LZC.app home" data-i18n-attr="aria-label:logo.home"><span class="logo-light">LZC</span><span class="logo-strong">.app</span></a>
+            <nav class="nav-pill" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+                <a class="nav-link active" href="#about" data-i18n="nav.about">About</a>
+                <a class="nav-link" href="#resume" data-i18n="nav.resume">Resume</a>
+                <a class="nav-link" href="#friends" data-i18n="nav.friends">Friends</a>
+                <a class="nav-link" href="#sites" data-i18n="nav.sites">Sites</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="icon-btn" href="https://github.com/lzcapp" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                    <i class="fa-brands fa-github fa-fw" aria-hidden="true"></i>
+                </a>
+                <button class="icon-btn lang-toggle" data-lang-toggle type="button" aria-label="切换到中文" title="切换界面语言 / Switch language" lang="en">中</button>
+                <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="切换主题" title="切换主题：亮色 / 暗色">
+                    <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
     </header>
 
     <button class="to-top" data-to-top type="button" aria-label="Back to top" data-i18n-attr="aria-label:a11y.toTop" hidden>
         <i class="fa-light fa-arrow-up fa-fw" aria-hidden="true"></i>
     </button>
 
-    <main id="main-content">
+    <!-- ==================== DOC STYLE SHELL ==================== -->
+    <div class="page-shell shell">
+        <aside class="doc-sidebar" aria-label="Sections">
+            <nav aria-label="Docs">
+                <div class="side-group">
+                    <p class="side-label" data-i18n="side.getStarted">Get started</p>
+                    <a class="nav-link side-link active" href="#about" data-i18n="side.introduction">Introduction</a>
+                    <a class="nav-link side-link" href="#resume" data-i18n="nav.resume">Resume</a>
+                </div>
+                <div class="side-group">
+                    <p class="side-label" data-i18n="side.explore">Explore</p>
+                    <a class="nav-link side-link" href="#friends" data-i18n="nav.friends">Friends</a>
+                    <a class="nav-link side-link" href="#sites" data-i18n="side.sites">Sites &amp; Services</a>
+                </div>
+                <div class="side-group">
+                    <p class="side-label" data-i18n="side.resources">Resources</p>
+                    <a class="side-external" href="mailto:hi@lzc.app">Email <i class="fa-light fa-envelope fa-fw" aria-hidden="true"></i></a>
+                    <a class="side-external" href="https://github.com/lzcapp" target="_blank" rel="noopener">GitHub <i class="fa-solid fa-up-right-from-square fa-fw" aria-hidden="true"></i></a>
+                    <a class="side-external" href="https://blog.lzc.app" target="_blank" rel="noopener">Blog <i class="fa-solid fa-up-right-from-square fa-fw" aria-hidden="true"></i></a>
+                    <a class="side-external" href="https://500px.com/p/lzc" target="_blank" rel="noopener">Photos <i class="fa-solid fa-up-right-from-square fa-fw" aria-hidden="true"></i></a>
+                </div>
+            </nav>
+            <div class="side-foot">
+                <p><strong>Laurence L.</strong><span data-i18n="side.foot">Engineer · Android · Photography</span></p>
+            </div>
+        </aside>
+
+    <main id="main-content" class="doc-main">
+        <article>
         <!-- ==================== SECTION 01 — ABOUT ==================== -->
         <section id="about" class="section" data-page="about" aria-labelledby="about-title">
             <div class="hero">
@@ -241,7 +285,7 @@
 
             <div class="resume-grid">
                 <div class="resume-col">
-                    <h3 class="col-title">
+                    <h3 class="col-title" id="education">
                         <i class="fa-light fa-books fa-fw" aria-hidden="true"></i><span data-i18n="resume.edu">Education</span>
                     </h3>
                     <ol class="timeline-list">
@@ -270,7 +314,7 @@
                 </div>
 
                 <div class="resume-col">
-                    <h3 class="col-title">
+                    <h3 class="col-title" id="experience">
                         <i class="fa-light fa-briefcase fa-fw" aria-hidden="true"></i><span data-i18n="resume.experience">Experience</span>
                     </h3>
                     <ol class="timeline-list">
@@ -336,7 +380,7 @@
             </div>
 
             <div class="resume-col downloads">
-                <h3 class="col-title">
+                <h3 class="col-title" id="downloads">
                     <i class="fa-light fa-download fa-fw" aria-hidden="true"></i><span data-i18n="resume.downloads">Downloads</span>
                 </h3>
                 <ol class="timeline-list">
@@ -376,7 +420,7 @@
                 <span class="sec-rule" aria-hidden="true"></span>
             </div>
 
-            <h3 class="col-title">
+            <h3 class="col-title" id="my-friends">
                 <i class="fa-light fa-user-group fa-fw" aria-hidden="true"></i><span data-i18n="friends.friends">My Friends</span>
             </h3>
             <ul class="friends-grid">
@@ -443,7 +487,7 @@
             <!-- 状态页原本是整页 iframe 内嵌，代价是 750 KB（它自带的 gtag、
                  Better Stack 和 Inter 字体）+ 50 多个请求，换来的只是首屏外
                  一个 240px 的窗口。改为与其他两组一致的链接行，点进去看实时状态。 -->
-            <h3 class="col-title">
+            <h3 class="col-title" id="status">
                 <i class="fa-solid fa-up-right-from-square fa-fw" aria-hidden="true"></i><span data-i18n="sites.status">Status Page</span>
             </h3>
             <ul class="link-grid">
@@ -453,7 +497,7 @@
                 </li>
             </ul>
 
-            <h3 class="col-title">
+            <h3 class="col-title" id="domains">
                 <i class="fa-light fa-earth-asia fa-fw" aria-hidden="true"></i><span data-i18n="sites.domains">Domains</span>
             </h3>
             <ul class="link-grid">
@@ -489,7 +533,7 @@
                 </li>
             </ul>
 
-            <h3 class="col-title">
+            <h3 class="col-title" id="services">
                 <i class="fa-light fa-gear fa-fw" aria-hidden="true"></i><span data-i18n="sites.services">Services</span>
             </h3>
             <ul class="link-grid">
@@ -513,7 +557,27 @@
                 </li>
             </ul>
         </section>
+        </article>
     </main>
+
+        <aside class="doc-rail" aria-label="On this page" data-i18n-attr="aria-label:rail.onThisPage">
+            <p class="toc-title" data-i18n="rail.onThisPage">On this page</p>
+            <nav class="toc" aria-label="On this page" data-i18n-attr="aria-label:rail.onThisPage">
+                <a class="toc-link" href="#about" data-i18n="side.introduction">Introduction</a>
+                <a class="toc-link" href="#about-title" data-i18n="rail.whatIDo">What I'm doing</a>
+                <a class="toc-link" href="#resume" data-i18n="nav.resume">Resume</a>
+                <a class="toc-link" href="#education" data-i18n="resume.edu">Education</a>
+                <a class="toc-link" href="#experience" data-i18n="resume.experience">Experience</a>
+                <a class="toc-link" href="#downloads" data-i18n="resume.downloads">Downloads</a>
+                <a class="toc-link" href="#friends" data-i18n="nav.friends">Friends</a>
+                <a class="toc-link" href="#sites" data-i18n="side.sites">Sites &amp; Services</a>
+            </nav>
+            <div class="rail-card">
+                <strong data-i18n="rail.status">Status</strong>
+                <p data-i18n="rail.statusText">All systems operational. Available for interesting projects.</p>
+            </div>
+        </aside>
+    </div>
 
     <footer class="site-footer" id="site-footer">
         <p class="footer-text footer-contact">
@@ -525,7 +589,7 @@
                 <a href="" id="icpLink"><i class="fa-light fa-shield-check fa-fw" aria-hidden="true"></i><span id="icpText"></span></a>
             </span>
             <span class="badge" id="plcSpan">
-                <a href="#" id="plcLink" rel="noreferrer" target="_blank"><img alt="icp" id="plcIcon" src="/assets/images/备案图标.png" width="13" height="13" loading="lazy"><span id="plcText"></span></a>
+                <a href="#" id="plcLink" rel="noreferrer" target="_blank"><img alt="icp" id="plcIcon" src="./assets/images/备案图标.png" width="13" height="13"><span id="plcText"></span></a>
             </span>
             <a class="badge" id="sslLink" href="https://myssl.com/seeleo.com" title="本站支持SSL安全访问" target="_blank" rel="noopener">
                 <i class="fa-light fa-lock fa-fw" aria-hidden="true"></i>SSL
@@ -539,8 +603,8 @@
 
     <!-- Scripts -->
     <script src="./assets/js/punycode.js?v=4"></script>
-    <script src="./assets/js/i18n.js?v=8"></script>
-    <script src="./assets/js/script.js?v=5"></script>
+    <script src="./assets/js/i18n.js?v=9"></script>
+    <script src="./assets/js/script.js?v=6"></script>
 
     <!--
       - Site / ICP / SSL / IPv6 logic (per-domain)
