@@ -54,9 +54,9 @@ STYLE = ROOT / "assets" / "css" / "style.css"
 
 # 图标清单：名字 → (字重, 码点)。名字必须与 fa-subset.css 里的 .fa-<name> 一致。
 MANIFEST: dict[str, tuple[str, str]] = {
-    "adjust": ("light", "f042"),
     "arrow-up": ("light", "f062"),
     "award": ("light", "f559"),
+    "blog": ("light", "f781"),
     "books": ("light", "f5db"),
     "briefcase": ("light", "f0b1"),
     "calendar-xmark": ("light", "f273"),
@@ -80,13 +80,11 @@ MANIFEST: dict[str, tuple[str, str]] = {
     "warehouse": ("light", "f494"),
     "ellipsis": ("solid", "f141"),
     "up-right-from-square": ("solid", "f35d"),
-    "moon": ("solid", "f186"),
-    "sun": ("solid", "f185"),
     "github": ("brands", "f09b"),
 }
 
-# 只在 CSS 里出现、HTML 搜不到的图标：主题按钮靠 --theme-icon 变量切日/月。
-CSS_ONLY = {"moon", "sun"}
+# 只在 CSS 里出现、HTML 搜不到的图标。目前没有。
+CSS_ONLY: set[str] = set()
 
 # 字重 → (源字体, 产物)
 FONTS = {

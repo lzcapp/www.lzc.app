@@ -1,4 +1,4 @@
-/*! Font Awesome 6 Pro — lzc.app subset: 24 light + 4 solid + 1 brand icons */
+/*! Font Awesome 6 Pro — lzc.app subset: 24 light + 2 solid + 1 brand icons */
 @font-face{font-family:"Font Awesome 6 Pro";font-style:normal;font-weight:300;font-display:swap;src:url(./webfonts/fa-light-subset.woff2) format("woff2")}
 @font-face{font-family:"Font Awesome 6 Pro";font-style:normal;font-weight:900;font-display:swap;src:url(./webfonts/fa-solid-subset.woff2) format("woff2")}
 @font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url(./webfonts/fa-brands-subset.woff2) format("woff2")}
@@ -38,9 +38,9 @@
   font-weight:900;
   font-style:normal
 }
-.fa-adjust:before{content:"\f042"}
 .fa-arrow-up:before{content:"\f062"}
 .fa-award:before{content:"\f559"}
+.fa-blog:before{content:"\f781"}
 .fa-books:before{content:"\f5db"}
 .fa-briefcase:before{content:"\f0b1"}
 .fa-calendar-xmark:before{content:"\f273"}
@@ -65,5 +65,3 @@
 .fa-warehouse:before{content:"\f494"}
 .fa-ellipsis:before{content:"\f141"}
 .fa-up-right-from-square:before{content:"\f35d"}
-.fa-moon:before{content:"\f186"}
-.fa-sun:before{content:"\f185"}
